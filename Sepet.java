@@ -1,0 +1,66 @@
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Objects;
+
+public class Sepet {
+    // LinkedHashMap: Hem O(1) hizinda erisim saglar hem de urunlerin eklenme
+    // sirasini korur
+    private final Map<String, SepetKalemi> kalemler = new LinkedHashMap<>();
+
+    public void urunEkle(Urun urun, int adet) {
+        Objects.requireNonNull(urun, "Sepete eklenecek urun null olamaz.");
+        String barkod = urun.getBarkod();
+
+        if (kalemler.containsKey(barkod)) {
+            kalemler.get(barkod).adetArtir(adet);
+        } else {
+            kalemler.put(barkod, new SepetKalemi(urun, adet));
+        }
+    }
+
+    public void urunCikar(String barkod) {
+        Objects.requireNonNull(barkod, "Barkod null olamaz.");
+        if (kalemler.remove(barkod) == null) {
+            throw new IllegalArgumentException("Sepette bu barkoda sahip urun bulunamadi: " + barkod);
+        }
+
+    }
+
+    public void sepetiTemizle() {
+        kalemler.clear();
+    }
+
+    public BigDecimal toplamTutarHesapla() {
+        BigDecimal toplam = BigDecimal.ZERO;
+        for (SepetKalemi kalem : kalemler.values()) {
+            toplam = toplam.add(kalem.kalemToplamiHesapla());
+        }
+        return toplam.setScale(2, RoundingMode.HALF_UP);
+    }
+
+    public int kalemSayisi() {
+        return kalemler.size();
+    }
+
+    public int toplamUrunAdedi() {
+        int toplamAdet = 0;
+        for (SepetKalemi kalem : kalemler.values()) {
+            toplamAdet += kalem.getAdet();
+        }
+        return toplamAdet;
+    }
+
+    // Encapsulation İhlalini Engeller
+    public Collection<SepetKalemi> getKalemler() {
+        return Collections.unmodifiableCollection(kalemler.values());
+    }
+
+    public boolean bosMu() {
+        return kalemler.isEmpty();
+    }
+
+}
