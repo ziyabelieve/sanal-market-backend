@@ -3,6 +3,7 @@ package main;
 import java.math.BigDecimal;
 import model.Sepet;
 import model.SepetKalemi;
+import model.Siparis;
 import model.Urun;
 
 
@@ -35,7 +36,16 @@ public class Main {
         } catch (IllegalStateException e) {
             System.out.println("Beklenen guvenlik engeli calisti: " + e.getMessage());
         }
+        
+        Siparis siparis = new Siparis(sepet);
+        System.out.println("\n=== SIPARIS ONAYLANDI");
+        System.out.println(siparis);
+        System.out.println("Kalan Sut Stogu : " + sut.getStokMiktari());
+        System.out.println("Sepet Bos Mu : " + sepet.bosMu());
 
     }
 
+    
 }
+
+
