@@ -54,6 +54,11 @@ public class Sepet {
         return toplamAdet;
     }
 
+    public boolean urunVarMi(String barkod) {
+        Objects.requireNonNull(barkod, "Barkod null olamaz");
+        return kalemler.containsKey(barkod);
+    }
+
     // Encapsulation İhlalini Engeller
     public Collection<SepetKalemi> getKalemler() {
         return Collections.unmodifiableCollection(kalemler.values());

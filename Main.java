@@ -1,0 +1,35 @@
+import java.math.BigDecimal;
+
+public class Main {
+    public static void main(String[] args) {
+        Urun sut = new Urun("86900001", "Tam Yagli Süt 1L", new BigDecimal("43.50"), 10);
+        Urun ekmek = new Urun("86900002", "Tam Bugday Ekmegi", new BigDecimal("25.00"), 12);
+        Urun peynir = new Urun("86900003", "Ekici Beyaz Peynir", new BigDecimal("199.99"), 30);
+
+        Sepet sepet = new Sepet();
+        sepet.urunEkle(sut, 2);
+        sepet.urunEkle(ekmek, 1);
+        sepet.urunEkle(sut, 3);
+        sepet.urunEkle(peynir, 1);
+
+        System.out.println("=== SANAL MARKET SEPET OZETİ ===");
+        for (SepetKalemi kalem : sepet.getKalemler()) {
+            System.out.println("- " + kalem);
+        }
+        System.out.println("---------------------------------");
+        System.out.println("Cesit Sayisi : " + sepet.kalemSayisi() + " farkli urun");
+        System.out.println("Toplam Adet  : " + sepet.toplamUrunAdedi() + " adet");
+        System.out.println("Genel Toplam : " + sepet.toplamTutarHesapla() + " TL");
+        System.out.println("Sepette Sut Var Mi : " + sepet.urunVarMi("86900001"));
+
+        System.out.println("\n=== STOK KONTROL TESTİ ===");
+        try {
+            sepet.urunEkle(peynir, 30);
+
+        } catch (IllegalStateException e) {
+            System.out.println("Beklenen guvenlik engeli calisti: " + e.getMessage());
+        }
+
+    }
+
+}

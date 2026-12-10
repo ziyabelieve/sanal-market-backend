@@ -55,8 +55,9 @@ public class SepetKalemi {
     public boolean equals(Object o) {
         if (this == o)
             return true;
-        if (!(o instanceof SepetKalemi that))
+        if (!(o instanceof SepetKalemi))
             return false;
+        SepetKalemi that = (SepetKalemi) o;
         return this.urun.equals(that.urun);
     }
 

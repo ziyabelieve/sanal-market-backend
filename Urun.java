@@ -96,8 +96,9 @@ public class Urun {
     public boolean equals(Object o) {
         if (this == o)
             return true;
-        if (!(o instanceof Urun urun))
+        if (!(o instanceof Urun))
             return false;
+        Urun urun = (Urun) o;
         return barkod.equals(urun.barkod);
     }
 
