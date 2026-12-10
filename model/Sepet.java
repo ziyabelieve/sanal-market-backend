@@ -61,6 +61,28 @@ public class Sepet {
         return kalemler.containsKey(barkod);
     }
 
+    public void urunAdediAzalt(String barkod, int azaltilacakAdet) {
+        Objects.requireNonNull(barkod, "Barkod null olamaz");
+        if (azaltilacakAdet <= 0) {
+            throw new IllegalArgumentException("Azaltilacak adet pozitif olmalidir");
+        }
+
+        SepetKalemi kalem = kalemler.get(barkod);
+        if (kalem == null) {
+            throw new IllegalArgumentException("Sepette bu barkoda sahip urun bulunamadi");
+        }
+
+        if (azaltilacakAdet > kalem.getAdet()) {
+            throw new IllegalStateException("Sepetteki adetten fazla dusulemez");
+        }
+
+        if (azaltilacakAdet == kalem.getAdet()) {
+            urunCikar(barkod);
+        } else {
+            kalem.adetAzalt(azaltilacakAdet);
+        }
+    }
+
     // Encapsulation İhlalini Engeller
     public Collection<SepetKalemi> getKalemler() {
         return Collections.unmodifiableCollection(kalemler.values());
