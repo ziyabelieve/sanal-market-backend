@@ -1,4 +1,10 @@
+package main;
+
 import java.math.BigDecimal;
+import model.Sepet;
+import model.SepetKalemi;
+import model.Urun;
+
 
 public class Main {
     public static void main(String[] args) {

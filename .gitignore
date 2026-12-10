@@ -1,0 +1,13 @@
+Kod snippet'i
+
+# Derlenmis Java bytecode dosyalari
+*.class
+
+# Derleme cikti klasorleri
+out/
+bin/
+target/
+
+# IDE ayar klasorleri
+.vscode/
+.idea/
