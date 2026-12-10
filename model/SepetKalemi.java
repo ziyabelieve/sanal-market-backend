@@ -38,6 +38,16 @@ public class SepetKalemi {
         this.adet = yeniAdet;
     }
 
+    public void adetAzalt(int azaltilacakAdet) {
+        if (azaltilacakAdet <= 0) {
+            throw new IllegalArgumentException("Azaltilacak adet sayisi pozitif olmalidir.");
+        }
+        if (azaltilacakAdet >= this.adet) {
+            throw new IllegalStateException("Urunu silmek mi istiyorsunuz.");
+        }
+        this.adet -= azaltilacakAdet;
+    }
+
     public BigDecimal kalemToplamiHesapla() {
         return this.urun.getBirimFiyati()
                 .multiply(BigDecimal.valueOf(this.adet))
