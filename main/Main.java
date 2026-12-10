@@ -6,10 +6,9 @@ import model.SepetKalemi;
 import model.Siparis;
 import model.Urun;
 
-
 public class Main {
     public static void main(String[] args) {
-        Urun sut = new Urun("86900001", "Tam Yagli Süt 1L", new BigDecimal("43.50"), 10);
+        Urun sut = new Urun("86900001", "Tam Yagli Sut 1L", new BigDecimal("43.50"), 10);
         Urun ekmek = new Urun("86900002", "Tam Bugday Ekmegi", new BigDecimal("25.00"), 12);
         Urun peynir = new Urun("86900003", "Ekici Beyaz Peynir", new BigDecimal("199.99"), 30);
 
@@ -19,7 +18,7 @@ public class Main {
         sepet.urunEkle(sut, 3);
         sepet.urunEkle(peynir, 1);
 
-        System.out.println("=== SANAL MARKET SEPET OZETİ ===");
+        System.out.println("=== SANAL MARKET SEPET OZETI ===");
         for (SepetKalemi kalem : sepet.getKalemler()) {
             System.out.println("- " + kalem);
         }
@@ -29,23 +28,26 @@ public class Main {
         System.out.println("Genel Toplam : " + sepet.toplamTutarHesapla() + " TL");
         System.out.println("Sepette Sut Var Mi : " + sepet.urunVarMi("86900001"));
 
-        System.out.println("\n=== STOK KONTROL TESTİ ===");
+        System.out.println("\n=== STOK KONTROL TESTI ===");
         try {
             sepet.urunEkle(peynir, 30);
 
         } catch (IllegalStateException e) {
             System.out.println("Beklenen guvenlik engeli calisti: " + e.getMessage());
         }
-        
+
+        sepet.urunAdediAzalt("86900001", 2);
+        sepet.urunAdediAzalt("86900002", 1);
+        System.out.println("\n=== ADET AZALTMA SONRASI SEPET ===");
+        System.out.println("Kalan Cesit Sayisi : " + sepet.kalemSayisi());
+        System.out.println("Guncel Toplam : " + sepet.toplamTutarHesapla() + " TL");
+
         Siparis siparis = new Siparis(sepet);
-        System.out.println("\n=== SIPARIS ONAYLANDI");
+        System.out.println("\n=== SIPARIS ONAYLANDI ===");
         System.out.println(siparis);
         System.out.println("Kalan Sut Stogu : " + sut.getStokMiktari());
         System.out.println("Sepet Bos Mu : " + sepet.bosMu());
 
     }
 
-    
 }
-
-
