@@ -5,6 +5,9 @@ import model.Sepet;
 import model.SepetKalemi;
 import model.Siparis;
 import model.Urun;
+import model.IndirimStratejisi;
+import model.YuzdeIndirim;
+import model.SabitTutarIndirim;
 
 public class Main {
     public static void main(String[] args) {
@@ -42,11 +45,19 @@ public class Main {
         System.out.println("Kalan Cesit Sayisi : " + sepet.kalemSayisi());
         System.out.println("Guncel Toplam : " + sepet.toplamTutarHesapla() + " TL");
 
-        Siparis siparis = new Siparis(sepet);
+        IndirimStratejisi yuzdeIndirim = new YuzdeIndirim("Yuzde 15", new BigDecimal("0.15"));
+
+        Siparis siparis = new Siparis(sepet, yuzdeIndirim);
         System.out.println("\n=== SIPARIS ONAYLANDI ===");
         System.out.println(siparis);
         System.out.println("Kalan Sut Stogu : " + sut.getStokMiktari());
         System.out.println("Sepet Bos Mu : " + sepet.bosMu());
+
+        sepet.urunEkle(peynir, 2);
+        IndirimStratejisi sabit = new SabitTutarIndirim("300 TL uzeri 50 TL", new BigDecimal("300.00"),
+                new BigDecimal("50.00"));
+        Siparis ikinciSiparis = new Siparis(sepet, sabit);
+        System.out.println(ikinciSiparis);
 
     }
 
