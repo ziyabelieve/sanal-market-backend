@@ -14,9 +14,14 @@ public class Siparis {
     private final LocalDateTime olusturulmaZamani;
     private final List<SepetKalemi> kalemler;
     private final BigDecimal toplamTutar;
+    private final String uygulananKampanya;
     private SiparisDurumu durum;
 
     public Siparis(Sepet sepet) {
+        this(sepet, null);
+    }
+
+    public Siparis(Sepet sepet, IndirimStratejisi strateji) {
         Objects.requireNonNull(sepet, "Sepet null olamaz.");
         if (sepet.bosMu()) {
             throw new IllegalStateException("Bos sepetten siparis olusturulamaz.");
@@ -36,10 +41,19 @@ public class Siparis {
             kopyaKalemler.add(new SepetKalemi(kalem.getUrun(), kalem.getAdet()));
         }
 
+        // Stratejiye gore tutar hesaplama
+        BigDecimal hamTutar = sepet.toplamTutarHesapla();
+        if (strateji != null) {
+            this.toplamTutar = strateji.indirimUygula(hamTutar);
+            this.uygulananKampanya = strateji.getKampanyaAdi();
+        } else {
+            this.toplamTutar = hamTutar;
+            this.uygulananKampanya = "Kampanya yok";
+        }
+
         this.siparisNo = "SP-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase();
         this.olusturulmaZamani = LocalDateTime.now();
         this.kalemler = Collections.unmodifiableList(kopyaKalemler);
-        this.toplamTutar = sepet.toplamTutarHesapla();
         this.durum = SiparisDurumu.ONAYLANDI;
 
         // Siparis tamamlandıgı icinaktif sepeti temizle
@@ -66,6 +80,10 @@ public class Siparis {
         return toplamTutar;
     }
 
+    public String getUygulananKampanya() {
+        return uygulananKampanya;
+    }
+
     public SiparisDurumu getDurum() {
         return durum;
     }
@@ -73,9 +91,10 @@ public class Siparis {
     @Override
     public String toString() {
         DateTimeFormatter format = DateTimeFormatter.ofPattern("dd.MM.yyyy HH.mm");
-        return String.format("Siparis [%s] | Tarih: %s | Tutar: %s TL | Durum: %s (%s)",
+        return String.format("Siparis [%s] | Tarih: %s | Kampanya: %s | Tutar: %s TL | Durum: %s (%s)",
                 siparisNo,
                 olusturulmaZamani.format(format),
+                uygulananKampanya,
                 toplamTutar,
                 durum.name(),
                 durum.getAciklama());
