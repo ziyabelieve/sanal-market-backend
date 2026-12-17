@@ -9,6 +9,8 @@ import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 
+import exception.YetersizStokException;
+
 public class Siparis {
     private final String siparisNo;
     private final LocalDateTime olusturulmaZamani;
@@ -30,7 +32,7 @@ public class Siparis {
         // Stok kontrolu
         for (SepetKalemi kalem : sepet.getKalemler()) {
             if (!kalem.getUrun().stokYeterliMi(kalem.getAdet())) {
-                throw new IllegalStateException("Stok yetersiz: " + kalem.getUrun().getUrunAdi());
+                throw new YetersizStokException("Stok yetersiz: " + kalem.getUrun().getUrunAdi());
             }
         }
 

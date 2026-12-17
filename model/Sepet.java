@@ -8,6 +8,8 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
 
+import exception.YetersizStokException;
+
 public class Sepet {
     // LinkedHashMap: Hem O(1) hizinda erisim saglar hem de urunlerin eklenme
     // sirasini korur
@@ -73,7 +75,7 @@ public class Sepet {
         }
 
         if (azaltilacakAdet > kalem.getAdet()) {
-            throw new IllegalStateException("Sepetteki adetten fazla dusulemez");
+            throw new YetersizStokException("Sepetteki adetten fazla dusulemez");
         }
 
         if (azaltilacakAdet == kalem.getAdet()) {

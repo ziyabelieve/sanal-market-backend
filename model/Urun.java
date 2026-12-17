@@ -4,6 +4,8 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.Objects;
 
+import exception.YetersizStokException;
+
 public class Urun {
     private static final int KRITIK_STOK_ESIGI = 5;
     private static final int MAX_URUN_KAPASITESI = 100_000;
@@ -52,7 +54,7 @@ public class Urun {
             throw new IllegalArgumentException("miktar pozitif olmalidir.");
         }
         if (miktar > stokMiktari) {
-            throw new IllegalStateException("stok miktari yetersiz");
+            throw new YetersizStokException("stok miktari yetersiz");
         }
         this.stokMiktari -= miktar;
     }

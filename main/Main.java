@@ -1,6 +1,9 @@
 package main;
 
 import java.math.BigDecimal;
+
+import exception.UrunBulunamadiException;
+import exception.YetersizStokException;
 import model.Sepet;
 import model.SepetKalemi;
 import model.Siparis;
@@ -43,7 +46,7 @@ public class Main {
         try {
             sepet.urunEkle(market.urunBul("86900003"), 30);
 
-        } catch (IllegalStateException e) {
+        } catch (YetersizStokException e) {
             System.out.println("Beklenen guvenlik engeli calisti: " + e.getMessage());
         }
 
@@ -71,6 +74,14 @@ public class Main {
         for (Siparis gecmisSiparis : market.getSiparisGecmisi()) {
             System.out.println("- " + gecmisSiparis);
         }
+        
+        System.out.println("\n=== OLMAYAN URUN TESTI ===");
+        try {
+            market.urunBul("99999999");
+        } catch (UrunBulunamadiException e) {
+            System.out.println("Beklenen hata yakalandi: " + e.getMessage());
+        }
+
 
     }
 

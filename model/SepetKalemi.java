@@ -4,6 +4,8 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.Objects;
 
+import exception.YetersizStokException;
+
 public class SepetKalemi {
     private static final int MAX_KALEM_ADEDI = 100;
 
@@ -17,7 +19,7 @@ public class SepetKalemi {
             throw new IllegalArgumentException("Adet 1 ile " + MAX_KALEM_ADEDI + " arasinda olmalidir.");
         }
         if (!urun.stokYeterliMi(adet)) {
-            throw new IllegalStateException("Yetersiz stok!");
+            throw new YetersizStokException("Yetersiz stok!");
         }
         this.urun = urun;
         this.adet = adet;
@@ -33,7 +35,7 @@ public class SepetKalemi {
             throw new IllegalArgumentException("Bir kalemde en fazla " + MAX_KALEM_ADEDI + " adet urun olabilir.");
         }
         if (!this.urun.stokYeterliMi(yeniAdet)) {
-            throw new IllegalStateException("Stok siniri asildi");
+            throw new YetersizStokException("Stok siniri asildi");
         }
         this.adet = yeniAdet;
     }
@@ -43,7 +45,7 @@ public class SepetKalemi {
             throw new IllegalArgumentException("Azaltilacak adet sayisi pozitif olmalidir.");
         }
         if (azaltilacakAdet >= this.adet) {
-            throw new IllegalStateException("Urunu silmek mi istiyorsunuz.");
+            throw new YetersizStokException("Urunu silmek mi istiyorsunuz.");
         }
         this.adet -= azaltilacakAdet;
     }

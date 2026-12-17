@@ -11,6 +11,7 @@ import model.IndirimStratejisi;
 import model.Sepet;
 import model.Siparis;
 import model.Urun;
+import exception.UrunBulunamadiException;
 
 public class MarketServisi {
     private final Map<String, Urun> urunKatalogu = new HashMap<>();
@@ -27,7 +28,7 @@ public class MarketServisi {
         }
         Urun bulunanUrun = urunKatalogu.get(barkod);
         if (bulunanUrun == null) {
-            throw new IllegalArgumentException("urun bulunamadi");
+            throw new UrunBulunamadiException("urun bulunamadi");
         }
         return bulunanUrun;
     }
