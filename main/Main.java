@@ -8,18 +8,26 @@ import model.Urun;
 import model.IndirimStratejisi;
 import model.YuzdeIndirim;
 import model.SabitTutarIndirim;
+import service.MarketServisi;
 
 public class Main {
+
     public static void main(String[] args) {
+        MarketServisi market = new MarketServisi();
+
         Urun sut = new Urun("86900001", "Tam Yagli Sut 1L", new BigDecimal("43.50"), 10);
         Urun ekmek = new Urun("86900002", "Tam Bugday Ekmegi", new BigDecimal("25.00"), 12);
         Urun peynir = new Urun("86900003", "Ekici Beyaz Peynir", new BigDecimal("199.99"), 30);
 
+        market.urunKaydet(sut);
+        market.urunKaydet(ekmek);
+        market.urunKaydet(peynir);
+
         Sepet sepet = new Sepet();
-        sepet.urunEkle(sut, 2);
-        sepet.urunEkle(ekmek, 1);
-        sepet.urunEkle(sut, 3);
-        sepet.urunEkle(peynir, 1);
+        sepet.urunEkle(market.urunBul("86900001"), 2);
+        sepet.urunEkle(market.urunBul("86900002"), 1);
+        sepet.urunEkle(market.urunBul("86900001"), 3);
+        sepet.urunEkle(market.urunBul("86900003"), 1);
 
         System.out.println("=== SANAL MARKET SEPET OZETI ===");
         for (SepetKalemi kalem : sepet.getKalemler()) {
@@ -33,7 +41,7 @@ public class Main {
 
         System.out.println("\n=== STOK KONTROL TESTI ===");
         try {
-            sepet.urunEkle(peynir, 30);
+            sepet.urunEkle(market.urunBul("86900003"), 30);
 
         } catch (IllegalStateException e) {
             System.out.println("Beklenen guvenlik engeli calisti: " + e.getMessage());
@@ -47,17 +55,22 @@ public class Main {
 
         IndirimStratejisi yuzdeIndirim = new YuzdeIndirim("Yuzde 15", new BigDecimal("0.15"));
 
-        Siparis siparis = new Siparis(sepet, yuzdeIndirim);
+        Siparis siparis = market.siparisVer(sepet, yuzdeIndirim);
         System.out.println("\n=== SIPARIS ONAYLANDI ===");
         System.out.println(siparis);
-        System.out.println("Kalan Sut Stogu : " + sut.getStokMiktari());
+        System.out.println("Kalan Sut Stogu : " + market.urunBul("86900001").getStokMiktari());
         System.out.println("Sepet Bos Mu : " + sepet.bosMu());
 
-        sepet.urunEkle(peynir, 2);
+        sepet.urunEkle(market.urunBul("86900003"), 2);
         IndirimStratejisi sabit = new SabitTutarIndirim("300 TL uzeri 50 TL", new BigDecimal("300.00"),
                 new BigDecimal("50.00"));
-        Siparis ikinciSiparis = new Siparis(sepet, sabit);
+        Siparis ikinciSiparis = market.siparisVer(sepet, sabit);
         System.out.println(ikinciSiparis);
+
+        System.out.println("\n=== SIPARIS GECMISI ===");
+        for (Siparis gecmisSiparis : market.getSiparisGecmisi()) {
+            System.out.println("- " + gecmisSiparis);
+        }
 
     }
 
