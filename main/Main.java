@@ -82,6 +82,27 @@ public class Main {
             System.out.println("Beklenen hata yakalandi: " + e.getMessage());
         }
 
+        System.out.println("\n=== FIYAT GUNCELLEME TEST ===");
+        sut.fiyatGuncelle(new BigDecimal("49.999"));
+        System.out.println("Guncel fiyat: " + sut.getBirimFiyati() + " TL");
+        try {
+            sut.fiyatGuncelle(new BigDecimal("-10"));
+            System.out.println("HATA: Negatif fiyat engellenemedi");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Beklenen engel (negatif): " + e.getMessage());
+        }
+        try {
+            sut.fiyatGuncelle(null);
+            System.out.println("Hata: null engellenemedi");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Beklenen engel (null): " + e.getMessage()); 
+        }
+         
+
+
+        
+
+
 
     }
 

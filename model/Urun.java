@@ -59,6 +59,13 @@ public class Urun {
         this.stokMiktari -= miktar;
     }
 
+    public void fiyatGuncelle(BigDecimal yeniFiyat) {
+        if (yeniFiyat == null || yeniFiyat.compareTo(BigDecimal.ZERO) <= 0) {
+            throw new IllegalArgumentException("yeni fiyat null olamaz ve pozitif olmali");
+        }
+        this.birimFiyati = yeniFiyat.setScale(2, RoundingMode.HALF_UP);        
+    }
+
     public boolean kritikStokMu() {
         return this.stokMiktari <= KRITIK_STOK_ESIGI;
     }
